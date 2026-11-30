@@ -28,8 +28,22 @@ exclude = [
 # Check method
 method = "get"
 
-# Skip checking private/local links
+# Skip private network addresses (this does not exclude local files)
 exclude_all_private = true
+
+# Skip test fixtures, dependencies, generated output, and local agent files.
+# The snapshot README's relative links are intentionally not valid in its fixture directory.
+# Keep checking relative links and assets in the actual documentation.
+exclude_path = [
+    'tests/fixtures',
+    'site/node_modules',
+    'site/dist',
+    'site/.synthetic',
+    '.venv',
+    '.ai_docs',
+    'AGENTS.md',
+    'lychee',
+]
 
 # Ignore case when checking links
 glob_ignore_case = false
