@@ -67,7 +67,7 @@ jobs:
       # site/.cache. A cache miss only means the next build looks them up again; nothing depends on it. Star counts are
       # trusted for 24 hours, so a restored cache from an earlier push is reused and the weekly run finds it expired.
       - name: Restore generated build cache (project images, GitHub stars)
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: site/.cache
           key: gallery-cache-${{ github.run_id }}
