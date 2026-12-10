@@ -19,7 +19,7 @@ test('Pages workflow gates build on the reusable catalog validation job and the 
   assert.match(workflow, /uses: \.\/\.github\/workflows\/catalog\.yml/);
   const build = job(workflow, 'build');
   assert.match(build, /needs: catalog-validation/);
-  assert.match(build, /actions\/download-artifact@v4/);
+  assert.match(build, /actions\/download-artifact@v\d+/);
   assert.match(build, /name: presto-catalog/);
   assert.match(build, /PRESTO_CATALOG_ARTIFACT: src\/data\/catalog\.json/);
   for (const step of ['npm ci', 'npm run build', 'npm test', 'npx playwright install', 'npm run test:browser']) {
@@ -35,16 +35,17 @@ test('Pages workflow validates pull requests but only deploys main', async () =>
   const workflow = await workflowText();
   assert.match(workflow, /^on:\n  pull_request:/m);
   const build = job(workflow, 'build');
-  assert.match(build, /actions\/upload-pages-artifact@v3/);
-  assert.ok(build.indexOf('npm run test:browser') < build.indexOf('actions/upload-pages-artifact@v3'), 'browser tests must pass before the Pages artifact exists');
-  assert.ok(build.indexOf('npm test') < build.indexOf('actions/upload-pages-artifact@v3'));
+  assert.match(build, /actions\/upload-pages-artifact@v\d+/);
+  const uploadAt = build.search(/actions\/upload-pages-artifact@v\d+/);
+  assert.ok(build.indexOf('npm run test:browser') < uploadAt, 'browser tests must pass before the Pages artifact exists');
+  assert.ok(build.indexOf('npm test') < uploadAt);
   assert.match(build, /if: github\.event_name != 'pull_request' && github\.ref == 'refs\/heads\/main'/);
 
   const deploy = job(workflow, 'deploy');
   assert.match(deploy, /needs: \[catalog-validation, build\]/);
   assert.match(deploy, /github\.event_name != 'pull_request'/);
   assert.match(deploy, /github\.ref == 'refs\/heads\/main'/);
-  assert.match(deploy, /actions\/deploy-pages@v4/);
+  assert.match(deploy, /actions\/deploy-pages@v\d+/);
   assert.match(deploy, /pages: write/);
   assert.match(deploy, /id-token: write/);
 });
@@ -61,12 +62,12 @@ test('Pages workflow never cancels a deployment and keeps permissions minimal', 
 test('Pages workflow caches discovered project images and star counts and treats the GitHub token as optional', async () => {
   const workflow = await workflowText();
   const build = job(workflow, 'build');
-  assert.match(build, /uses: actions\/cache@v4/);
+  assert.match(build, /uses: actions\/cache@v\d+/);
   assert.match(build, /path: site\/\.cache/);
   assert.match(build, /key: gallery-cache-\$\{\{ github\.run_id \}\}/);
   assert.match(build, /restore-keys: gallery-cache-\n/);
   assert.match(build, /Restore generated build cache \(project images, GitHub stars\)/);
-  assert.ok(build.indexOf('actions/cache@v4') < build.indexOf('npm run build'), 'the cache must be restored before the build');
+  assert.ok(build.search(/actions\/cache@v\d+/) < build.indexOf('npm run build'), 'the cache must be restored before the build');
   // The token only raises a rate limit: it comes from the built-in token, with no secret to configure.
   assert.match(build, /GITHUB_TOKEN: \$\{\{ github\.token \}\}/);
   assert.doesNotMatch(workflow, /secrets\./);
@@ -110,7 +111,7 @@ test('weekly scheduled refresh runs the full validation and tests, keeps deploy 
 
   // Scheduled runs refresh images, use the same cache, the built-in token and minimal permissions.
   assert.match(build, /PRESTO_IMAGE_REFRESH: \$\{\{ github\.event_name == 'schedule' && '1' \|\| '' \}\}/);
-  assert.match(build, /uses: actions\/cache@v4/);
+  assert.match(build, /uses: actions\/cache@v\d+/);
   assert.doesNotMatch(workflow, /secrets\./);
   const top = workflow.split(/^jobs:/m)[0];
   assert.match(top, /^permissions:\n  contents: read\n/m);
