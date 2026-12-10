@@ -61,7 +61,7 @@ for (const [command, args] of [[process.execPath, ['e2e/synthetic-readme.mjs']],
 }
 fixture.hide('images/shot.png'); // valid when the site was built, a 404 when the browser asks for it
 
-const preview = spawn(process.execPath, [path.join(site, 'node_modules', 'astro', 'astro.js'), 'preview', '--host', '127.0.0.1', '--port', String(previewPort)], { cwd: site, env, stdio: 'inherit' });
+const preview = spawn(process.execPath, [path.join(site, 'node_modules', 'astro', 'bin', 'astro.mjs'), 'preview', '--ignore-lock', '--host', '127.0.0.1', '--port', String(previewPort)], { cwd: site, env, stdio: 'inherit' });
 const stop = async () => {
   preview.kill();
   await fixture.close();

@@ -90,7 +90,10 @@ async function freePort() {
 
 test('astro dev started with no arguments serves the site on the configured port', { timeout: 120_000 }, async () => {
   const port = await freePort();
-  const child = spawn(process.execPath, [path.join('node_modules', 'astro', 'astro.js'), 'dev'], {
+  // The CLI entry point moved between Astro majors (astro.js, later bin/astro.mjs), so it is read from the package itself.
+  const astroPackage = await readJson(path.join('node_modules', 'astro', 'package.json'));
+  const astroBin = typeof astroPackage.bin === 'string' ? astroPackage.bin : astroPackage.bin.astro;
+  const child = spawn(process.execPath, [path.join('node_modules', 'astro', astroBin), 'dev'], {
     cwd: site,
     env: { ...withoutDevSettings(), PRESTO_DEV_PORT: String(port), PRESTO_DEV_HOST: 'localhost', ASTRO_TELEMETRY_DISABLED: '1', CI: '1' },
     stdio: ['ignore', 'pipe', 'pipe'],

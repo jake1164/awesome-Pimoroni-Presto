@@ -14,7 +14,7 @@
     "astro": "astro"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.23.4"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
