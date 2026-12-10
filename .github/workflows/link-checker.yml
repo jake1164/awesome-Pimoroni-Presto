@@ -26,11 +26,11 @@ jobs:
 
       - name: Check links with Lychee
         id: lychee
-        uses: lycheeverse/lychee-action@v1
+        uses: lycheeverse/lychee-action@v2
         with:
           # Check repository Markdown, excluding paths configured in .lycherc.toml
           args: --config .lycherc.toml --verbose --no-progress '**/*.md'
-          lycheeVersion: '0.15.0'
+          lycheeVersion: 'v0.15.0'
           format: markdown
           output: lychee/out.md
           jobSummary: true
