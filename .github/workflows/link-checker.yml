@@ -51,7 +51,7 @@ jobs:
 
       - name: Report link check failure
         if: ${{ !cancelled() && steps.lychee.outcome == 'failure' }}
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('node:fs');
