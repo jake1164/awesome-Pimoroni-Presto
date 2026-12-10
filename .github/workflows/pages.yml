@@ -58,7 +58,7 @@ jobs:
         run: npm ci
 
       - name: Download validated catalog artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: presto-catalog
           path: site/src/data
