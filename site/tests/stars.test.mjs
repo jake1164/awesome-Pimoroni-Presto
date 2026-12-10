@@ -218,7 +218,7 @@ test('each repository is requested once, however many projects point into it, an
     assert.equal(stats.requests, 2);
     assert.ok(server.authHeaders.length === 2 && server.authHeaders.every((header) => header === 'api:Bearer secret-token'));
     // Every project that points into a repository gets the same count; others get none.
-    const counts = repoCatalog().projects.map((p) => starsFor(cache, p)?.count ?? null);
+    const counts = repoCatalog().projects.map((p) => starsFor(cache, p, { now: NOW })?.count ?? null);
     assert.deepEqual(counts, [42, 7, 42, 42, null, null, 42, null]);
   } finally {
     await server.close();
