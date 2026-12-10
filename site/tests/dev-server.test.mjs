@@ -72,7 +72,7 @@ test('the browser-test servers are started without npm argument forwarding', asy
   const code = async (...parts) => (await readFile(path.join(site, ...parts), 'utf8')).split('\n').filter((line) => !line.trim().startsWith('//')).join('\n');
   const playwright = await code('playwright.config.mjs');
   assert.doesNotMatch(playwright, /npm run [\w:-]+ --/);
-  assert.match(playwright, /node node_modules\/astro\/astro\.js preview --host 127\.0\.0\.1 --port/);
+  assert.match(playwright, /node node_modules\/astro\/bin\/astro\.mjs preview --ignore-lock --host 127\.0\.0\.1 --port/);
   const synthetic = await code('e2e', 'synthetic-site.mjs');
   assert.doesNotMatch(synthetic, /npm run [\w:-]+ --/);
 });

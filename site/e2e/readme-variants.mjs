@@ -61,7 +61,7 @@ if (selected.length === 0) {
         continue;
       }
       await writeFile(env.PRESTO_README, changed, 'utf8');
-      for (const args of [['scripts/build-catalog.mjs'], ['scripts/fetch-stars.mjs'], ['scripts/discover-images.mjs'], ['node_modules/astro/astro.js', 'build']]) {
+      for (const args of [['scripts/build-catalog.mjs'], ['scripts/fetch-stars.mjs'], ['scripts/discover-images.mjs'], ['node_modules/astro/bin/astro.mjs', 'build']]) {
         const step = await run(process.execPath, args, env);
         if (step.code !== 0) { outcome = 'BUILD FAILED'; detail = step.output.slice(-1500); break; }
       }
