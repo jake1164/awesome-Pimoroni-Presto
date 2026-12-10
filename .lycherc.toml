@@ -22,6 +22,8 @@ exclude = [
     # Exclude any example/placeholder domains
     'example.com',
     'localhost',
+    # Buy Me a Coffee blocks automated clients with a 403 (bot protection) although the page is valid.
+    '^https://buymeacoffee\.com/jake1164s$',
     # Add problematic domains here if needed
 ]
 
