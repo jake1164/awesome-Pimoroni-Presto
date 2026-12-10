@@ -37,7 +37,7 @@ jobs:
         run: python -m unittest discover -s tests -v
       # Reached only when generation and the tests both succeeded.
       - name: Upload generated catalog
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: presto-catalog
           path: ${{ runner.temp }}/presto-catalog/catalog.json
