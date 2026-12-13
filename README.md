@@ -61,6 +61,7 @@ Presto is your new RP2350-powered, connected desktop companion! It features a 4"
 - [Presto Arcade](https://github.com/robmarkcole/pimoroni-presto-arcade) — seven arcade games with a touchscreen game selector and an external Qw/ST Pad I²C controller; includes setup instructions and screenshots. ![RECENT](badges/recent.svg)
 - [BBC Micro / Master 128 Emulator](https://github.com/8bitkick/rp2350-bbc-micro) — BBC Micro and Master 128 emulation on Presto, with prebuilt firmware and Wi-Fi browser controls for keyboard input and disk management. ![RECENT](badges/recent.svg)
 - [Presto Snake](https://github.com/jake1164/presto-snake)
+- [Presto Doom](https://github.com/prdotc/presto-doom) — Native DOOM port with Qw/ST Pad controls, built-in speaker audio and reactive rear LEDs. ![NEW](badges/new.svg) <!-- image-hint: images/presto-doom.jpg -->
 
 ### Clocks
 
